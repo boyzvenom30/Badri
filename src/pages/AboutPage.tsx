@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AppRoute } from '../components/Header';
+import { assetUrl } from '../utils/paths';
 
 interface AboutPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -23,7 +24,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
           <figure className="editorial-photo-frame page-hero-photo heritage-photo-frame">
             <img
-              src="/images/img_1124-YD0Ez6Xa9WcZqkGY.avif"
+              src={assetUrl('images/img_1124-YD0Ez6Xa9WcZqkGY.avif')}
               alt="S. Badri's Medical Assist heritage and leadership"
             />
           </figure>

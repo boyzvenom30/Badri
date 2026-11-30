@@ -1,6 +1,7 @@
 import React from 'react';
 import { TriageBuilder } from '../components/TriageBuilder';
 import { CONTACT_INFO } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface ContactPageProps {
   preselectedSpecialty: string;
@@ -28,7 +29,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
             <figure className="editorial-photo-frame page-hero-photo">
               <img
-                src="/images/contact-desk.jpg"
+                src={assetUrl('images/contact-desk.jpg')}
                 alt="Warm sunlit private patient reception area with linen seating and natural wood desk"
               />
             </figure>

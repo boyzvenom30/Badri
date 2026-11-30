@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
-import { AppRoute, Header } from './components/Header';
+import { Header } from './components/Header';
 import { ReactiveMedicalCanvas } from './components/ReactiveMedicalCanvas';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -9,28 +9,27 @@ import { HowItWorksPage } from './pages/HowItWorksPage';
 import { HubsPage } from './pages/HubsPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SpecialtiesPage } from './pages/SpecialtiesPage';
-
-const VALID_ROUTES: AppRoute[] = [
-  '/',
-  '/services',
-  '/specialties',
-  '/how-it-works',
-  '/hubs',
-  '/about',
-  '/contact',
-];
-
-function normalizeRoute(pathname: string): AppRoute {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
-  return (VALID_ROUTES.includes(cleaned as AppRoute) ? cleaned : '/services') as AppRoute;
-}
+import { AppRoute, normalizeRoute, routeHref } from './utils/paths';
 
 export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = window.localStorage.getItem('badri_theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
     normalizeRoute(window.location.pathname)
   );
   const [preselectedSpecialty, setPreselectedSpecialty] = useState('');
   const [preselectedService, setPreselectedService] = useState('');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('badri_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -42,8 +41,9 @@ export function App() {
   }, []);
 
   const navigate = (route: AppRoute) => {
-    if (window.location.pathname !== route) {
-      window.history.pushState({}, '', route);
+    const targetUrl = routeHref(route);
+    if (window.location.pathname !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
     }
     setCurrentRoute(route);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
@@ -91,17 +91,19 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <ReactiveMedicalCanvas />
+      <ReactiveMedicalCanvas theme={theme} />
       <div className="ambient-cursor-aura" aria-hidden="true" />
 
-      {/* Separate Head Section */}
-      <Header currentRoute={currentRoute} onNavigate={navigate} />
+      <Header
+        currentRoute={currentRoute}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={navigate}
+      />
 
-      {/* Routed Page Content */}
       <main className="main-content">{renderPage()}</main>
 
-      {/* Separate Tail Section */}
-      <Footer onNavigate={navigate} />
+      <Footer theme={theme} onNavigate={navigate} />
     </div>
   );
 }

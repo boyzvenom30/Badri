@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { AppRoute } from '../components/Header';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { CARE_JOURNEY } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface HowItWorksPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -25,7 +26,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) =>
           </div>
           <figure className="editorial-photo-frame page-hero-photo">
             <img
-              src="/images/how-journey.jpg"
+              src={assetUrl('images/how-journey.jpg')}
               alt="Care coordinator reviewing a structured treatment schedule and folder with a family caregiver"
             />
           </figure>

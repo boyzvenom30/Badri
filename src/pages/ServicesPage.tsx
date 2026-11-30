@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { AppRoute } from '../components/Header';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { SERVICE_PILLARS } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface ServicesPageProps {
   onSelectService: (serviceTitle: string) => void;
@@ -27,7 +28,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService, onN
           </div>
           <figure className="editorial-photo-frame page-hero-photo">
             <img
-              src="/images/services-navigation.jpg"
+              src={assetUrl('images/services-navigation.jpg')}
               alt="Care coordinator welcoming and guiding a patient and family through a bright hospital atrium"
             />
           </figure>

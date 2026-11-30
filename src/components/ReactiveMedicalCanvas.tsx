@@ -38,8 +38,17 @@ function ecgMorphology(u: number): number {
   return p + q + r + s + t;
 }
 
-export const ReactiveMedicalCanvas: React.FC = () => {
+interface ReactiveMedicalCanvasProps {
+  theme?: 'light' | 'dark';
+}
+
+export const ReactiveMedicalCanvas: React.FC<ReactiveMedicalCanvasProps> = ({ theme = 'light' }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<'light' | 'dark'>(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -195,10 +204,11 @@ export const ReactiveMedicalCanvas: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
 
       // Soft warm palette diffusion following mouse
+      const isDark = themeRef.current === 'dark';
       const wash = ctx.createRadialGradient(px, py, 0, px, py, 340);
-      wash.addColorStop(0, 'rgba(109, 147, 162, 0.13)');
-      wash.addColorStop(0.5, 'rgba(196, 155, 146, 0.08)');
-      wash.addColorStop(1, 'rgba(246, 242, 237, 0)');
+      wash.addColorStop(0, isDark ? 'rgba(143, 180, 194, 0.14)' : 'rgba(109, 147, 162, 0.13)');
+      wash.addColorStop(0.5, isDark ? 'rgba(212, 171, 162, 0.08)' : 'rgba(196, 155, 146, 0.08)');
+      wash.addColorStop(1, isDark ? 'rgba(27, 32, 27, 0)' : 'rgba(246, 242, 237, 0)');
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, width, height);
 
@@ -208,6 +218,7 @@ export const ReactiveMedicalCanvas: React.FC = () => {
       // Running ECG traces that react directly to mouse proximity & vertical position
       for (let ti = 0; ti < tracks.length; ti++) {
         const track = tracks[ti];
+        const activeColor = isDark ? '143, 180, 194' : track.color;
         const baseLineY = height * track.yRatio;
 
         // Running sweep head advances left -> right continuously
@@ -258,7 +269,7 @@ export const ReactiveMedicalCanvas: React.FC = () => {
           if (i === 0) ctx.moveTo(pointsX[i], pointsY[i]);
           else ctx.lineTo(pointsX[i], pointsY[i]);
         }
-        ctx.strokeStyle = `rgba(${track.color}, 0.22)`;
+        ctx.strokeStyle = `rgba(${activeColor}, ${isDark ? 0.28 : 0.22})`;
         ctx.stroke();
 
         // Highlighted active sweep segment + cursor-reactive illuminated segment
@@ -284,7 +295,7 @@ export const ReactiveMedicalCanvas: React.FC = () => {
             startedSweep = false;
           }
         }
-        ctx.strokeStyle = `rgba(${track.color}, 0.56)`;
+        ctx.strokeStyle = `rgba(${activeColor}, ${isDark ? 0.65 : 0.56})`;
         ctx.lineWidth = 2.0;
         ctx.stroke();
 
@@ -305,7 +316,7 @@ export const ReactiveMedicalCanvas: React.FC = () => {
             startedCursor = false;
           }
         }
-        ctx.strokeStyle = `rgba(${track.color}, 0.68)`;
+        ctx.strokeStyle = `rgba(${activeColor}, ${isDark ? 0.8 : 0.68})`;
         ctx.lineWidth = 2.1;
         ctx.stroke();
 
@@ -313,12 +324,12 @@ export const ReactiveMedicalCanvas: React.FC = () => {
         if (!prefersReducedMotion && track.sweepX <= width) {
           ctx.beginPath();
           ctx.arc(track.sweepX, sweepDotY, 7, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${track.color}, 0.18)`;
+          ctx.fillStyle = `rgba(${activeColor}, 0.22)`;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(track.sweepX, sweepDotY, 3.1, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${track.color}, 0.88)`;
+          ctx.fillStyle = `rgba(${activeColor}, 0.92)`;
           ctx.fill();
         }
       }

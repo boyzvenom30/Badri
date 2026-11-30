@@ -1,19 +1,15 @@
 import React, { useState } from 'react';
-import { Menu, PhoneCall, X } from 'lucide-react';
+import { Menu, Moon, PhoneCall, Sun, X } from 'lucide-react';
 import { CONTACT_INFO } from '../data/medicalData';
+import { AppRoute, routeHref } from '../utils/paths';
 import { BrandLogo } from './BrandLogo';
 
-export type AppRoute =
-  | '/'
-  | '/services'
-  | '/specialties'
-  | '/how-it-works'
-  | '/hubs'
-  | '/about'
-  | '/contact';
+export type { AppRoute };
 
 interface HeaderProps {
   currentRoute: AppRoute;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -26,7 +22,12 @@ const NAV_LINKS: { label: string; route: AppRoute }[] = [
   { label: 'Heritage', route: '/about' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({
+  currentRoute,
+  theme,
+  onToggleTheme,
+  onNavigate,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLink = (route: AppRoute) => {
@@ -39,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
       <div className="container header-grid-bar">
         {/* Left: Brand Logo */}
         <a
-          href="/"
+          href={routeHref('/')}
           className="brand-lockup"
           aria-label="The S Badri Medical Assist — Home"
           onClick={(e) => {
@@ -47,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
             handleLink('/');
           }}
         >
-          <BrandLogo size={104} className="brand-logo-header" />
+          <BrandLogo size={104} theme={theme} className="brand-logo-header" />
         </a>
 
         {/* Middle: Centered Navigation Links */}
@@ -55,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
           {NAV_LINKS.map((item) => (
             <a
               key={item.route}
-              href={item.route}
+              href={routeHref(item.route)}
               className={`nav-link ${currentRoute === item.route ? 'is-active' : ''}`}
               aria-current={currentRoute === item.route ? 'page' : undefined}
               onClick={(e) => {
@@ -68,15 +69,26 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
           ))}
         </nav>
 
-        {/* Right: Direct Phone & Contact Page CTA */}
+        {/* Right: Theme Toggle, Phone & Contact Page CTA */}
         <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+
           <a href={`tel:+${CONTACT_INFO.phoneRaw}`} className="header-phone-link">
             <PhoneCall size={14} />
             <span>{CONTACT_INFO.phoneDisplay}</span>
           </a>
 
           <a
-            href="/contact"
+            href={routeHref('/contact')}
             className={`btn-olive-sm ${currentRoute === '/contact' ? 'is-active-cta' : ''}`}
             onClick={(e) => {
               e.preventDefault();
@@ -103,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.route}
-                href={item.route}
+                href={routeHref(item.route)}
                 className={`mobile-nav-link ${currentRoute === item.route ? 'is-active' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
@@ -113,6 +125,14 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate }) => {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              className="btn-outline-full"
+              onClick={onToggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span>{theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
+            </button>
             <button
               type="button"
               className="btn-olive-full"

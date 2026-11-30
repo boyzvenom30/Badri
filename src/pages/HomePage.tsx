@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { AppRoute } from '../components/Header';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { CONTACT_INFO, HERO_METRICS } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
@@ -55,7 +56,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="hero-visual-stack">
               <figure className="editorial-photo-frame hero-photo-frame">
                 <img
-                  src="/images/hero-consultation.jpg"
+                  src={assetUrl('images/hero-consultation.jpg')}
                   alt="Senior Indian physician calmly consulting with a patient and family member"
                 />
               </figure>

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { CITY_HUBS } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface HubsPageProps {
   onRequestInternational: () => void;
@@ -24,7 +25,7 @@ export const HubsPage: React.FC<HubsPageProps> = ({ onRequestInternational }) =>
           </div>
           <figure className="editorial-photo-frame page-hero-photo">
             <img
-              src="/images/hubs-architecture.jpg"
+              src={assetUrl('images/hubs-architecture.jpg')}
               alt="Sunlit limestone courtyard and calm reflecting pool of a modern Indian medical institute"
             />
           </figure>

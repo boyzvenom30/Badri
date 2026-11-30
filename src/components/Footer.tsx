@@ -1,13 +1,14 @@
 import React from 'react';
 import { CITY_HUBS, CONTACT_INFO } from '../data/medicalData';
+import { AppRoute, routeHref } from '../utils/paths';
 import { BrandLogo } from './BrandLogo';
-import { AppRoute } from './Header';
 
 interface FooterProps {
+  theme?: 'light' | 'dark';
   onNavigate: (route: AppRoute) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ theme = 'light', onNavigate }) => {
   const go = (e: React.MouseEvent, route: AppRoute) => {
     e.preventDefault();
     onNavigate(route);
@@ -20,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Column 1: Organization & Registered Office */}
           <div className="footer-col-brand">
             <div className="footer-brand-lockup">
-              <BrandLogo size={150} className="brand-logo-footer" />
+              <BrandLogo size={150} theme={theme} className="brand-logo-footer" />
             </div>
             <p className="footer-sub">{CONTACT_INFO.enterprise}</p>
             <p className="footer-summary">
@@ -33,25 +34,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Column 2: Pages */}
           <div className="footer-col-links">
             <h4>Pages</h4>
-            <a href="/" onClick={(e) => go(e, '/')}>
+            <a href={routeHref('/')} onClick={(e) => go(e, '/')}>
               Home Overview
             </a>
-            <a href="/services" onClick={(e) => go(e, '/services')}>
+            <a href={routeHref('/services')} onClick={(e) => go(e, '/services')}>
               Facilitation Services
             </a>
-            <a href="/specialties" onClick={(e) => go(e, '/specialties')}>
+            <a href={routeHref('/specialties')} onClick={(e) => go(e, '/specialties')}>
               Medical Specialties
             </a>
-            <a href="/how-it-works" onClick={(e) => go(e, '/how-it-works')}>
+            <a href={routeHref('/how-it-works')} onClick={(e) => go(e, '/how-it-works')}>
               How Coordination Works
             </a>
-            <a href="/hubs" onClick={(e) => go(e, '/hubs')}>
+            <a href={routeHref('/hubs')} onClick={(e) => go(e, '/hubs')}>
               India Hubs &amp; Global Care
             </a>
-            <a href="/about" onClick={(e) => go(e, '/about')}>
+            <a href={routeHref('/about')} onClick={(e) => go(e, '/about')}>
               Heritage &amp; Ethics
             </a>
-            <a href="/contact" onClick={(e) => go(e, '/contact')}>
+            <a href={routeHref('/contact')} onClick={(e) => go(e, '/contact')}>
               Request Guidance
             </a>
           </div>

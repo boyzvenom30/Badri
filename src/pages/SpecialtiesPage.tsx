@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { MEDICAL_SPECIALTIES, MedicalSpecialty } from '../data/medicalData';
+import { assetUrl } from '../utils/paths';
 
 interface SpecialtiesPageProps {
   onSelectSpecialty: (specialtyName: string) => void;
@@ -50,7 +51,7 @@ export const SpecialtiesPage: React.FC<SpecialtiesPageProps> = ({ onSelectSpecia
           </div>
           <figure className="editorial-photo-frame page-hero-photo">
             <img
-              src="/images/specialties-clinical.jpg"
+              src={assetUrl('images/specialties-clinical.jpg')}
               alt="Precision clinical instruments including stethoscope and ophthalmic optics beside a clinical dossier"
             />
           </figure>
