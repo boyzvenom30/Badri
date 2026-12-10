@@ -371,6 +371,10 @@ textarea {
 
 .mobile-menu-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--hairline-strong);
   background: var(--paper-solid);
   color: var(--ink-primary);
@@ -447,8 +451,8 @@ textarea {
 .hero-title {
   margin: 0 0 22px;
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 4.9vw, 4.25rem);
-  line-height: 1.03;
+  font-size: clamp(2.1rem, 4.9vw, 4.25rem);
+  line-height: 1.05;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
@@ -959,7 +963,7 @@ textarea {
   border-radius: 999px;
   background: var(--paper-solid);
   border: 1px solid var(--hairline-strong);
-  flex: 1 1 280px;
+  flex: 1 1 220px;
   max-width: 360px;
   color: var(--ink-muted);
 }
@@ -976,14 +980,14 @@ textarea {
 
 .specialties-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.75fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(min(340px, 100%), 0.75fr);
   gap: 24px;
   align-items: start;
 }
 
 .specialties-list-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -1186,7 +1190,7 @@ textarea {
 /* Hubs & International Slate Panel */
 .hubs-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 0.8fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(min(340px, 100%), 0.8fr);
   gap: 24px;
   align-items: stretch;
 }
@@ -1702,6 +1706,7 @@ textarea {
 
 .contact-chip-card strong {
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -1830,6 +1835,7 @@ textarea {
   font-size: 0.87rem;
   font-weight: 600;
   color: var(--olive-charcoal);
+  overflow-wrap: anywhere;
 }
 
 .footer-contact-row:hover {
@@ -1854,7 +1860,33 @@ textarea {
   color: var(--ink-muted);
 }
 
-/* Responsive */
+/* Responsive across Mobile, Tablet, Laptop & Wide Desktop */
+@media (max-width: 1240px) {
+  .desktop-nav-center,
+  .header-phone-link,
+  .header-actions .btn-olive-sm {
+    display: none;
+  }
+
+  .header-grid-bar {
+    grid-template-columns: 1fr auto;
+    min-height: 96px;
+  }
+
+  .brand-logo-header {
+    width: 88px;
+    height: 88px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .home-routes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1060px) {
   .hero-grid,
   .page-hero-split,
@@ -1862,9 +1894,13 @@ textarea {
   .specialties-workspace,
   .hubs-layout,
   .legacy-grid,
-  .triage-grid,
-  .footer-grid {
+  .triage-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 
   .services-grid {
@@ -1880,47 +1916,65 @@ textarea {
   }
 }
 
-@media (max-width: 1120px) {
-  .desktop-nav-center,
-  .theme-toggle-btn,
-  .header-phone-link,
-  .header-actions .btn-olive-sm {
-    display: none;
-  }
-
-  .header-grid-bar {
-    grid-template-columns: 1fr auto;
-  }
-
-  .mobile-menu-toggle {
-    display: inline-flex;
-  }
-
-  .home-routes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 820px) {
-  .metrics-row,
-  .how-checklist-grid,
-  .contact-quick-strip {
-    grid-template-columns: 1fr;
+  .section-block {
+    padding: 54px 0;
+  }
+
+  .page-hero-band,
+  .hero-section {
+    padding: 36px 0 34px;
+  }
+
+  .metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .metric-cell {
     border-bottom: 1px solid var(--hairline);
   }
+
+  .metric-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .metric-cell:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .how-checklist-grid,
+  .contact-quick-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .brand-logo-header {
-    width: 82px;
-    height: 82px;
+    width: 74px;
+    height: 74px;
   }
 
   .header-grid-bar {
-    min-height: 92px;
+    min-height: 84px;
+    gap: 10px;
+  }
+
+  .theme-toggle-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .section-block {
+    padding: 42px 0;
+  }
+
+  .page-hero-band,
+  .hero-section {
+    padding: 28px 0 28px;
   }
 
   .services-grid,
@@ -1930,17 +1984,96 @@ textarea {
   .form-grid,
   .urgency-pills,
   .secondary-dispatch-row,
-  .metrics-row,
-  .home-routes-grid {
+  .home-routes-grid,
+  .footer-grid,
+  .inspector-meta-grid {
     grid-template-columns: 1fr;
-  }
-
-  .metric-cell {
-    border-right: none;
   }
 
   .specialty-search-box {
     max-width: 100%;
+    width: 100%;
+  }
+
+  .service-card,
+  .hero-dossier-card,
+  .triage-form-card,
+  .triage-preview-card,
+  .specialty-inspector,
+  .intl-slate-panel,
+  .page-cta-banner,
+  .how-panel,
+  .journey-card {
+    padding: 20px;
+  }
+
+  .cat-tab,
+  .urgency-pill,
+  .service-action-btn,
+  .btn-olive-lg,
+  .btn-paper-lg,
+  .hero-phone-pill {
+    min-height: 44px;
+  }
+
+  .page-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .page-cta-actions .btn-olive-lg,
+  .page-cta-actions .btn-paper-lg {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-toggle-btn span {
+    display: none;
+  }
+
+  .theme-toggle-btn {
+    min-width: 44px;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .metrics-row {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+
+  .metric-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    padding: 16px;
+  }
+
+  .metric-cell:last-child {
+    border-bottom: none;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn-olive-lg,
+  .hero-cta-group .btn-paper-lg,
+  .hero-cta-group .hero-phone-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dossier-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-hub-list li {
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
